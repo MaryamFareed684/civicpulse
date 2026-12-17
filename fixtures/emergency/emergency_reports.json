@@ -1,0 +1,1121 @@
+[
+  {
+    "report": {
+      "id": "a7ed103a-a03d-5e83-91d0-a901296e467c",
+      "module": "emergency",
+      "reporter_id": "aba99222-ecf9-54f8-8914-ef3b4da0066d",
+      "text": "Charsadda mein school ki building ke ird gird paani bhar gaya hai, 40 log phanse hue hain, bache aur bujurg bhi hain, boat chahiye",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.14628,
+      "lng": 71.72683,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 40,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T06:05:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": "stranded-charsadda-school-01",
+      "people_count": 40,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "aa797d54-7457-53de-ac88-2e3b2d82a42b",
+      "module": "emergency",
+      "reporter_id": "1fff7fdb-7ddb-57e6-96f8-ecbda756278d",
+      "text": "Warsak Road par hamare ghar mein paani chhat tak aa raha hai, hum 7 log chhat par hain, 2 bache aur ek bujurg hain, jaldi rescue karo",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.03213,
+      "lng": 71.46117,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 7,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T06:08:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": "stranded-warsak-road-roof-01",
+      "people_count": 7,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "184b6bba-666e-5843-979c-4f25d24f88d1",
+      "module": "emergency",
+      "reporter_id": "ab8f337a-7244-5cd1-9620-fd33a5945aa0",
+      "text": "زموږ کور ته اوبه ننوتلې دي، ماشومان په چت ولاړ دي، مهرباني وکړئ مرسته وکړئ",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.14436,
+      "lng": 71.72516,
+      "language": "ps",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "children"
+        ]
+      },
+      "created_at": "2026-12-20T06:10:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": null,
+      "people_count": null,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "e8423627-32c2-5194-91cb-25f2b6dbfcec",
+      "module": "emergency",
+      "reporter_id": "e60aae25-ba5f-55d1-b52f-ec731c21e1f5",
+      "text": "Nowshera ke mohallay mein ek hamila aurat ko dard shuru ho gaya hai, gali mein paani hai, ambulance nahi pohanch rahi, foran madad chahiye",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.01337,
+      "lng": 71.97456,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 1,
+        "needs": [
+          "medical",
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "pregnant"
+        ]
+      },
+      "created_at": "2026-12-20T06:12:00Z"
+    },
+    "expected": {
+      "category": "medical",
+      "severity": 5,
+      "duplicate_group": "medical-nowshera-pregnant-01",
+      "people_count": 1,
+      "needs": [
+        "medical",
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "e6961fc6-9eec-582f-9957-62274fcf514b",
+      "module": "emergency",
+      "reporter_id": "51f30699-7e2d-5126-810d-4745741d1f53",
+      "text": "وارسک روڈ پر ہمارے گھر میں پانی بھر گیا ہے، ہم سات لوگ چھت پر ہیں، دو بچے اور ایک بزرگ ہیں، براہِ کرم فوری مدد بھیجیں",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.03198,
+      "lng": 71.46144,
+      "language": "ur",
+      "emergency": {
+        "people_count": 7,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T06:15:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": "stranded-warsak-road-roof-01",
+      "people_count": 7,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "c9c44d5b-7b1f-54d2-afe1-bb848a9843c3",
+      "module": "emergency",
+      "reporter_id": "da10b5f5-1e84-5b66-9f8b-60917b309200",
+      "text": "GT Road is completely under water near Pabbi. Trucks and cars are stuck, nobody can pass in either direction.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.00685,
+      "lng": 71.79602,
+      "language": "en",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "road_blocked"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T06:18:00Z"
+    },
+    "expected": {
+      "category": "road_blocked",
+      "severity": 2,
+      "duplicate_group": "road-blocked-gt-road-01",
+      "people_count": null,
+      "needs": [
+        "road_blocked"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "f2d3f731-aa08-52a6-88a7-04e1eb8b9e45",
+      "module": "emergency",
+      "reporter_id": "36616bbd-f554-5a19-a195-331050f31ce2",
+      "text": "Please help, flood everywhere",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.02737,
+      "lng": 71.62498,
+      "language": "en",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "other"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T06:20:00Z"
+    },
+    "expected": {
+      "category": "other",
+      "severity": 2,
+      "duplicate_group": null,
+      "people_count": null,
+      "needs": [
+        "other"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "76f653ac-5ca2-577e-bfd0-8f42fa9c64ff",
+      "module": "emergency",
+      "reporter_id": "a1614b74-045a-5dbe-8c11-45fb033a1f36",
+      "text": "Around 35 people including many children are trapped in the government school in Charsadda. Water is rising around the building. We need a boat.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.14632,
+      "lng": 71.72679,
+      "language": "en",
+      "emergency": {
+        "people_count": 35,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "children"
+        ]
+      },
+      "created_at": "2026-12-20T06:22:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": "stranded-charsadda-school-01",
+      "people_count": 35,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "abf7f9f4-9c2d-5e9c-9e23-868dc7ba18dd",
+      "module": "emergency",
+      "reporter_id": "8b445ad4-83d5-581b-9222-2951278d39d8",
+      "text": "Chamkani mein ek bujurg ko dil ka dora pada hai, gali mein paani hai, gaari nahi ja sakti, oxygen aur ambulance chahiye",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.02919,
+      "lng": 71.62064,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 1,
+        "needs": [
+          "medical"
+        ],
+        "vulnerable": [
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T06:25:00Z"
+    },
+    "expected": {
+      "category": "medical",
+      "severity": 5,
+      "duplicate_group": null,
+      "people_count": 1,
+      "needs": [
+        "medical"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "2007ec8b-ea6b-5f13-bba4-91e0252271b0",
+      "module": "emergency",
+      "reporter_id": "1f2f6e0e-aab8-5f80-885c-3e41e798a340",
+      "text": "A pregnant woman is in labour at our home in Nowshera. Streets are flooded and the ambulance cannot reach us. Please send a boat or help to take her to hospital.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.0134,
+      "lng": 71.9745,
+      "language": "en",
+      "emergency": {
+        "people_count": 1,
+        "needs": [
+          "medical",
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "pregnant"
+        ]
+      },
+      "created_at": "2026-12-20T06:30:00Z"
+    },
+    "expected": {
+      "category": "medical",
+      "severity": 5,
+      "duplicate_group": "medical-nowshera-pregnant-01",
+      "people_count": 1,
+      "needs": [
+        "medical",
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "2bb25102-3ed2-529c-8a13-2e1dd5fe7f0d",
+      "module": "emergency",
+      "reporter_id": "ce55b9dc-8983-5911-8239-96af9f221b5d",
+      "text": "My neighbours on Warsak Road, a family of seven, are on their rooftop with two small children. Water is still rising.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.0321,
+      "lng": 71.46148,
+      "language": "en",
+      "emergency": {
+        "people_count": 7,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "children"
+        ]
+      },
+      "created_at": "2026-12-20T06:33:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": "stranded-warsak-road-roof-01",
+      "people_count": 7,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "9a45e1d8-2590-563a-b322-796c568ca88d",
+      "module": "emergency",
+      "reporter_id": "81c5a5b7-ff5f-52b1-83a2-197d7757d916",
+      "text": "Chamkani mein ek wheelchair wale shakhs ka ghar paani mein hai, woh khud bahar nahi aa sakta",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.02739,
+      "lng": 71.62536,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 1,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "disabled"
+        ]
+      },
+      "created_at": "2026-12-20T06:35:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 4,
+      "duplicate_group": null,
+      "people_count": 1,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "68bf7746-92a4-5f06-92a8-6915d9857a07",
+      "module": "emergency",
+      "reporter_id": "d99bc89b-1d0a-513f-9abd-ce16b36e9c22",
+      "text": "نوشہرہ میں پل کے قریب سڑک پانی میں بہہ گئی ہے، کئی بسیں پھنسی ہوئی ہیں اور راستہ بند ہے",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.01633,
+      "lng": 71.98038,
+      "language": "ur",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "road_blocked"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T06:38:00Z"
+    },
+    "expected": {
+      "category": "road_blocked",
+      "severity": 2,
+      "duplicate_group": null,
+      "people_count": null,
+      "needs": [
+        "road_blocked"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "03cbd0b4-3e57-54ff-a1fe-91d9e4b4de53",
+      "module": "emergency",
+      "reporter_id": "bd55d17f-878d-5d4d-9027-8acc31a7ce60",
+      "text": "چارسدہ کے سرکاری اسکول میں تقریباً 40 افراد پھنسے ہوئے ہیں، بچے اور بزرگ بھی ہیں، فوری کشتی بھیجیں",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.14634,
+      "lng": 71.72703,
+      "language": "ur",
+      "emergency": {
+        "people_count": 40,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T06:41:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": "stranded-charsadda-school-01",
+      "people_count": 40,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "a152488b-97f2-5d56-9921-001659d755d2",
+      "module": "emergency",
+      "reporter_id": "a590f642-c11f-5570-af93-30d7431c0b57",
+      "text": "Pabbi ke paas GT Road par paani aa gaya hai, gaariyan phans gayi hain, rasta bilkul band hai",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.00686,
+      "lng": 71.79639,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "road_blocked"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T06:44:00Z"
+    },
+    "expected": {
+      "category": "road_blocked",
+      "severity": 2,
+      "duplicate_group": "road-blocked-gt-road-01",
+      "people_count": null,
+      "needs": [
+        "road_blocked"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "4a387a8b-13c5-5803-b1e7-9b789c53645c",
+      "module": "emergency",
+      "reporter_id": "9333530e-1f0a-5d80-8ff9-57ca7483a6d5",
+      "text": "Nowshera mein ek bus mein 15 musafir phanse hue hain, paani bus ke darwaze tak aa gaya hai",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.02024,
+      "lng": 71.97563,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 15,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T06:48:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": null,
+      "people_count": 15,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "9493b7a0-ae5a-50d3-8654-2463ec251328",
+      "module": "emergency",
+      "reporter_id": "a8dcfb20-7aea-5fe3-ab9b-5cd00135f6c0",
+      "text": "Elderly couple alone in a ground-floor house near Warsak Road, water is waist-high. They cannot walk. Please send help.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.03245,
+      "lng": 71.45455,
+      "language": "en",
+      "emergency": {
+        "people_count": 2,
+        "needs": [
+          "rescue_stranded"
+        ],
+        "vulnerable": [
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T06:52:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": null,
+      "people_count": 2,
+      "needs": [
+        "rescue_stranded"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "4a7ed3a4-2f2c-54bb-80cc-e2f663e29afb",
+      "module": "emergency",
+      "reporter_id": "38637065-98cd-588c-b828-54047c6dff21",
+      "text": "Shabqadar mein pul toot gaya, 2 log zakhmi hain aur paani ke beech phanse hain, foran rescue aur doctor bhejo",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.21427,
+      "lng": 71.56485,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 2,
+        "needs": [
+          "rescue_stranded",
+          "medical"
+        ],
+        "vulnerable": [
+          "injured"
+        ]
+      },
+      "created_at": "2026-12-20T06:55:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": "injured-shabqadar-bridge-01",
+      "people_count": 2,
+      "needs": [
+        "rescue_stranded",
+        "medical"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "6f59fd4f-7c2a-5f75-8f97-e6a7c1902622",
+      "module": "emergency",
+      "reporter_id": "c25dafc6-90ae-5571-92d4-70cc02c2be1a",
+      "text": "Pabbi ke relief camp mein pichle 2 din se khana aur peene ka saaf paani nahi aaya, 120 log hain, bache beemar ho rahe hain",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.00579,
+      "lng": 71.79374,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 120,
+        "needs": [
+          "food_water"
+        ],
+        "vulnerable": [
+          "children"
+        ]
+      },
+      "created_at": "2026-12-20T07:00:00Z"
+    },
+    "expected": {
+      "category": "food_water",
+      "severity": 4,
+      "duplicate_group": "food-water-pabbi-camp-01",
+      "people_count": 120,
+      "needs": [
+        "food_water"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "3f3aa73c-3194-5183-987b-b7f9ed7c4847",
+      "module": "emergency",
+      "reporter_id": "d8d0da7b-d9f2-57c5-85b1-169c68358e7c",
+      "text": "Shabqadar road par ek bada darakht gir gaya hai aur paani bhi hai, ambulance guzar nahi sakti",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.21514,
+      "lng": 71.56321,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "road_blocked"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T07:05:00Z"
+    },
+    "expected": {
+      "category": "road_blocked",
+      "severity": 3,
+      "duplicate_group": null,
+      "people_count": null,
+      "needs": [
+        "road_blocked"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "e3c3a6e1-6921-5349-8f7b-395da1e1ac53",
+      "module": "emergency",
+      "reporter_id": "06737100-772c-5a16-af2f-b184e669bf21",
+      "text": "Part of a small bridge collapsed near Shabqadar. Two injured men are stuck on the other side of the water, one is bleeding.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.21438,
+      "lng": 71.56528,
+      "language": "en",
+      "emergency": {
+        "people_count": 2,
+        "needs": [
+          "rescue_stranded",
+          "medical"
+        ],
+        "vulnerable": [
+          "injured"
+        ]
+      },
+      "created_at": "2026-12-20T07:10:00Z"
+    },
+    "expected": {
+      "category": "rescue_stranded",
+      "severity": 5,
+      "duplicate_group": "injured-shabqadar-bridge-01",
+      "people_count": 2,
+      "needs": [
+        "rescue_stranded",
+        "medical"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "306cbe7b-2b83-51cc-9245-9dc22ccc56f3",
+      "module": "emergency",
+      "reporter_id": "5e805a8d-6ff9-5b02-865c-0c64b4546c4c",
+      "text": "چارسدہ میں ایک زخمی شخص کو فوری طبی امداد چاہیے، اس کی ٹانگ زخمی ہے اور پانی کی وجہ سے ہسپتال نہیں پہنچ سکتے",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.14708,
+      "lng": 71.73211,
+      "language": "ur",
+      "emergency": {
+        "people_count": 1,
+        "needs": [
+          "medical"
+        ],
+        "vulnerable": [
+          "injured"
+        ]
+      },
+      "created_at": "2026-12-20T07:12:00Z"
+    },
+    "expected": {
+      "category": "medical",
+      "severity": 4,
+      "duplicate_group": null,
+      "people_count": 1,
+      "needs": [
+        "medical"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "b71998fd-e886-5082-8515-11b548d3c993",
+      "module": "emergency",
+      "reporter_id": "24de7ee3-d5ac-53be-a046-8cb2c2df0a0e",
+      "text": "No food or clean drinking water for two days at the Pabbi relief camp. Around 100 people, many children.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.00551,
+      "lng": 71.79396,
+      "language": "en",
+      "emergency": {
+        "people_count": 100,
+        "needs": [
+          "food_water"
+        ],
+        "vulnerable": [
+          "children"
+        ]
+      },
+      "created_at": "2026-12-20T07:15:00Z"
+    },
+    "expected": {
+      "category": "food_water",
+      "severity": 4,
+      "duplicate_group": "food-water-pabbi-camp-01",
+      "people_count": 100,
+      "needs": [
+        "food_water"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "4410cdca-5fb4-59de-b11e-fea9eb90bf30",
+      "module": "emergency",
+      "reporter_id": "0ff936d8-75ba-5fb1-b1ec-664e9f5dddbb",
+      "text": "حیات آباد میں نالے کا پانی سڑک پر آ گیا ہے، گاڑیاں نہیں گزر سکتیں",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.98596,
+      "lng": 71.42855,
+      "language": "ur",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "road_blocked"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T07:25:00Z"
+    },
+    "expected": {
+      "category": "road_blocked",
+      "severity": 2,
+      "duplicate_group": null,
+      "people_count": null,
+      "needs": [
+        "road_blocked"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "aa2a7b3f-abf9-5d6b-add1-426898d8d4b8",
+      "module": "emergency",
+      "reporter_id": "d3488ec6-8b0a-59da-8497-80c2a28031d2",
+      "text": "A diabetic man in Hayatabad has run out of insulin and the nearest pharmacy is cut off by water.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.99587,
+      "lng": 71.43168,
+      "language": "en",
+      "emergency": {
+        "people_count": 1,
+        "needs": [
+          "medical"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T07:30:00Z"
+    },
+    "expected": {
+      "category": "medical",
+      "severity": 4,
+      "duplicate_group": null,
+      "people_count": 1,
+      "needs": [
+        "medical"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "ec93fa8b-616f-54b3-bc15-7eee587e830a",
+      "module": "emergency",
+      "reporter_id": "02a3ffe3-a4b0-59f2-86d7-6bcf36decfc8",
+      "text": "په پبي کمپ کې دوه ورځې کېږي چې خواړه او پاکې اوبه نشته، ماشومان هم دلته دي",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.00574,
+      "lng": 71.79393,
+      "language": "ps",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "food_water"
+        ],
+        "vulnerable": [
+          "children"
+        ]
+      },
+      "created_at": "2026-12-20T07:35:00Z"
+    },
+    "expected": {
+      "category": "food_water",
+      "severity": 4,
+      "duplicate_group": "food-water-pabbi-camp-01",
+      "people_count": null,
+      "needs": [
+        "food_water"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "178d1781-3ad4-5618-8951-3c748b721737",
+      "module": "emergency",
+      "reporter_id": "5d95ee5e-42ce-56a3-bfee-0b247c44407f",
+      "text": "Pabbi mein hamari chhat gir gayi hai, 4 log bina chhat ke hain, bacha bukhaar mein hai",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.01301,
+      "lng": 71.79891,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 4,
+        "needs": [
+          "shelter",
+          "medical"
+        ],
+        "vulnerable": [
+          "children"
+        ]
+      },
+      "created_at": "2026-12-20T07:40:00Z"
+    },
+    "expected": {
+      "category": "shelter",
+      "severity": 4,
+      "duplicate_group": null,
+      "people_count": 4,
+      "needs": [
+        "shelter",
+        "medical"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "7e84cd90-ec4d-5509-b135-65d16df9bbd6",
+      "module": "emergency",
+      "reporter_id": "98e0572a-eed2-5894-86c3-85864b3a78be",
+      "text": "A mosque in Charsadda is hosting 30 flood-affected people but has no blankets or mattresses.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.14205,
+      "lng": 71.72519,
+      "language": "en",
+      "emergency": {
+        "people_count": 30,
+        "needs": [
+          "shelter"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T07:50:00Z"
+    },
+    "expected": {
+      "category": "shelter",
+      "severity": 3,
+      "duplicate_group": null,
+      "people_count": 30,
+      "needs": [
+        "shelter"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "a8c81a49-afad-5d81-beff-4eeb51e6fce8",
+      "module": "emergency",
+      "reporter_id": "1af6322e-2836-58e6-b884-6db58cc9e2fa",
+      "text": "Hayatabad mein 5 families ke ghar paani mein doob gaye hain, raat khule asmaan ke neeche guzar rahi hai, sardi hai, shelter chahiye",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.98835,
+      "lng": 71.42841,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 25,
+        "needs": [
+          "shelter"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T08:00:00Z"
+    },
+    "expected": {
+      "category": "shelter",
+      "severity": 4,
+      "duplicate_group": "shelter-hayatabad-families-01",
+      "people_count": 25,
+      "needs": [
+        "shelter"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "f3677e64-3001-58ad-92b5-6dc5f1addbc8",
+      "module": "emergency",
+      "reporter_id": "680a14b3-a000-5e7c-85a0-f44203b4b9d5",
+      "text": "Our street in Hayatabad has had no drinking water since the flood. Can someone send bottled water? About 10 families.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.99452,
+      "lng": 71.42778,
+      "language": "en",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "food_water"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T08:10:00Z"
+    },
+    "expected": {
+      "category": "food_water",
+      "severity": 3,
+      "duplicate_group": null,
+      "people_count": null,
+      "needs": [
+        "food_water"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "d32b4979-aafc-50a5-832a-b6244d287a92",
+      "module": "emergency",
+      "reporter_id": "26d850ab-4e17-5c4d-9724-f50365cab632",
+      "text": "Sab kuch khatam ho gaya hai, kisi ko bhejo",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.99187,
+      "lng": 71.42875,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": null,
+        "needs": [
+          "other"
+        ],
+        "vulnerable": []
+      },
+      "created_at": "2026-12-20T08:20:00Z"
+    },
+    "expected": {
+      "category": "other",
+      "severity": 2,
+      "duplicate_group": null,
+      "people_count": null,
+      "needs": [
+        "other"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "d3c66d56-df4c-5403-aaf9-13518a4e8978",
+      "module": "emergency",
+      "reporter_id": "2d8618fb-9c9a-5127-bde7-2116bc37d6b7",
+      "text": "Around 25 people from five flooded homes in Hayatabad are sleeping outside in the cold. We urgently need tents or a shelter.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.98877,
+      "lng": 71.42812,
+      "language": "en",
+      "emergency": {
+        "people_count": 25,
+        "needs": [
+          "shelter"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T08:30:00Z"
+    },
+    "expected": {
+      "category": "shelter",
+      "severity": 4,
+      "duplicate_group": "shelter-hayatabad-families-01",
+      "people_count": 25,
+      "needs": [
+        "shelter"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "2a8f7e6b-a94a-59a3-a1d0-c936633e7775",
+      "module": "emergency",
+      "reporter_id": "be85f298-a960-5133-99cd-ace37e841afe",
+      "text": "Nowshera mein chhote bachon ke liye doodh aur dawa chahiye, 6 bache hain, bahar nikalna mushkil hai",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.01308,
+      "lng": 71.97166,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 6,
+        "needs": [
+          "food_water"
+        ],
+        "vulnerable": [
+          "children"
+        ]
+      },
+      "created_at": "2026-12-20T08:40:00Z"
+    },
+    "expected": {
+      "category": "food_water",
+      "severity": 3,
+      "duplicate_group": null,
+      "people_count": 6,
+      "needs": [
+        "food_water"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "ea70bf57-d0ca-56d0-8392-49152119da20",
+      "module": "emergency",
+      "reporter_id": "ef986f59-851d-5693-b3f7-5bd51b4a5f20",
+      "text": "Charsadda ke gaon mein 3 din se aata, daal aur paani khatam hai, 60 log hain, rasta band hone ki wajah se koi nahi pohancha",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.19054,
+      "lng": 71.70834,
+      "language": "roman_ur",
+      "emergency": {
+        "people_count": 60,
+        "needs": [
+          "food_water"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T09:00:00Z"
+    },
+    "expected": {
+      "category": "food_water",
+      "severity": 4,
+      "duplicate_group": "food-water-charsadda-village-01",
+      "people_count": 60,
+      "needs": [
+        "food_water"
+      ]
+    }
+  },
+  {
+    "report": {
+      "id": "7e1e8a8e-aac2-5a3a-8d64-0df53cd53075",
+      "module": "emergency",
+      "reporter_id": "0458dc51-5922-50cd-b3c9-8379d348be15",
+      "text": "چارسدہ کے ایک گاؤں میں تین دن سے آٹا اور پینے کا پانی ختم ہے، تقریباً ساٹھ افراد ہیں اور راستہ بند ہے",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.19043,
+      "lng": 71.70793,
+      "language": "ur",
+      "emergency": {
+        "people_count": 60,
+        "needs": [
+          "food_water"
+        ],
+        "vulnerable": [
+          "children",
+          "elderly"
+        ]
+      },
+      "created_at": "2026-12-20T09:25:00Z"
+    },
+    "expected": {
+      "category": "food_water",
+      "severity": 4,
+      "duplicate_group": "food-water-charsadda-village-01",
+      "people_count": 60,
+      "needs": [
+        "food_water"
+      ]
+    }
+  }
+]
