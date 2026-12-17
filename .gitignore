@@ -164,3 +164,6 @@ __pycache__/
 # Secrets
 .env
 .env.local
+.venv/
+__pycache__/
+.env
