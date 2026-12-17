@@ -1,5 +1,7 @@
 # CivicPulse Data Contracts (v1.1)
 
+**Version 1.1:** added rejected → reported (admin), volunteer after-photo upload, citizen visibility rules.
+
 Put this file at `docs/contracts/contracts.md` in the repo.
 
 These contracts define the shape of the data that moves between the three parts of the project. Everyone builds against them, so nobody has to wait for anyone else's code.
