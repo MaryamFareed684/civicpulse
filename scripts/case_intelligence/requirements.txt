@@ -1,0 +1,5 @@
+numpy
+python-dotenv
+google-genai            # for --backend gemini
+scikit-learn            # for --backend tfidf (offline self-test)
+# sentence-transformers # only if you want --backend local (large download)
