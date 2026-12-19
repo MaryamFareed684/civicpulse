@@ -1,0 +1,702 @@
+[
+  {
+    "report": {
+      "id": "c3489c7c-6d68-5cd6-b752-8b599cc72f24",
+      "module": "complaint",
+      "reporter_id": "55e4a219-7bf7-543a-a37b-320aa46b927d",
+      "text": "Garbage has not been picked up from our street corner for almost a week. The pile is growing and smells bad.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.998176,
+      "lng": 71.517117,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-01T18:36:00Z"
+    },
+    "expected": {
+      "category": "garbage",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "4cf16fed-42b5-5ab0-8d5a-b3855f388733",
+      "module": "complaint",
+      "reporter_id": "599f330f-9bc3-5eab-be5d-a9f6712d5d7c",
+      "text": "Gali ke mor pe kachra dher lag gaya hai, kai din se koi uthane nahi aya. Bohat badbu aa rahi hai.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.03666,
+      "lng": 71.498255,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-13T19:20:00Z"
+    },
+    "expected": {
+      "category": "garbage",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "015e1400-1e54-52f1-b167-e2a7d908d08c",
+      "module": "complaint",
+      "reporter_id": "dff9d882-2628-5a80-a2cc-1838de90cd20",
+      "text": "محلے کی گلی کے کونے میں کئی دن سے کوڑا پڑا ہے اور کوئی اٹھانے نہیں آیا۔ بدبو کی وجہ سے سانس لینا مشکل ہے۔",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.008044,
+      "lng": 71.517471,
+      "language": "ur",
+      "emergency": null,
+      "created_at": "2026-12-09T21:20:00Z"
+    },
+    "expected": {
+      "category": "garbage",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "d432f3a3-7125-57b2-921d-12b450f27ec5",
+      "module": "complaint",
+      "reporter_id": "f652346f-523d-5fde-9fb4-f035060997f8",
+      "text": "زموږ د بازار مخې ته څو ورځې کېږي چې کثافات نه دي پورته شوي. د کثافاتو ډېرۍ سړک ته راغلې او تګ راتګ ستونزمن شوی دی.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.02731,
+      "lng": 71.555622,
+      "language": "ps",
+      "emergency": null,
+      "created_at": "2026-12-18T16:29:00Z"
+    },
+    "expected": {
+      "category": "garbage",
+      "severity": 4,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "fed94f73-7156-5ded-b943-9b91daa8749f",
+      "module": "complaint",
+      "reporter_id": "ebb6a943-1448-5949-88a4-5a774ef391c0",
+      "text": "Park ke gate ke bahar dustbin bhar kar bahar tak gir raha hai, barah e meherbani khali karwaen.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.998825,
+      "lng": 71.507607,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-18T07:04:00Z"
+    },
+    "expected": {
+      "category": "garbage",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "e26148cd-11e7-5fcc-8d86-81d99d358afc",
+      "module": "complaint",
+      "reporter_id": "bbae2e5e-8f69-5319-81dc-b7d0d8cac983",
+      "text": "Two swings in the children's park are broken and the bench near the gate is missing planks.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.998659,
+      "lng": 71.498784,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-02T05:41:00Z"
+    },
+    "expected": {
+      "category": "public_facility",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "09364a0c-6127-58c6-8ef5-4c7a7a57a6d9",
+      "module": "complaint",
+      "reporter_id": "b6a2c91e-8e59-52ad-84b4-836df5f1304f",
+      "text": "Bus stand ke public washroom ka darwaza toot gaya hai aur pani nahi aa raha. Log bohat pareshan hain.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.008083,
+      "lng": 71.508165,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-14T11:03:00Z"
+    },
+    "expected": {
+      "category": "public_facility",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "48cfa8c2-e883-581d-a49c-504d83be4e54",
+      "module": "complaint",
+      "reporter_id": "3b132a59-3964-5b96-ad08-c8db14e7185c",
+      "text": "نہر کے اوپر بنے پیدل پُل کی ریلنگ ٹوٹی ہوئی ہے۔ بچے روز وہاں سے گزرتے ہیں، کسی دن گر سکتے ہیں۔",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.036478,
+      "lng": 71.526924,
+      "language": "ur",
+      "emergency": null,
+      "created_at": "2026-12-13T09:46:00Z"
+    },
+    "expected": {
+      "category": "public_facility",
+      "severity": 4,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "f311708e-615d-516d-91bf-e6d7124a2674",
+      "module": "complaint",
+      "reporter_id": "4fbd871c-fd86-575f-badd-7ed9e1a1ba15",
+      "text": "د ښوونځي مخې ته د عامه پارک د دېوال یوه برخه راپرزېدلې ده او ماشومان هلته لوبې کوي. دا ډېره خطرناکه ده.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.026821,
+      "lng": 71.526819,
+      "language": "ps",
+      "emergency": null,
+      "created_at": "2026-12-16T22:15:00Z"
+    },
+    "expected": {
+      "category": "public_facility",
+      "severity": 4,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "1d38fbca-a294-5e16-bba9-3aef0dfa39f8",
+      "module": "complaint",
+      "reporter_id": "228030a0-2dc1-5adb-9dd9-b723462a1373",
+      "text": "Bus shelter ki chhat ka paint utar gaya hai aur baithne wali bench thori hil rahi hai.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.008108,
+      "lng": 71.498857,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-14T08:46:00Z"
+    },
+    "expected": {
+      "category": "public_facility",
+      "severity": 1,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "c499dd63-b6a6-5470-a2ca-058aa402a747",
+      "module": "complaint",
+      "reporter_id": "e0d682a7-9e8d-53d2-ba83-821bdc0254c6",
+      "text": "Someone burns plastic and garbage every evening in the empty plot behind our houses. The black smoke is entering our homes.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.017172,
+      "lng": 71.536235,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-12T14:33:00Z"
+    },
+    "expected": {
+      "category": "environment",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "827825e3-26bd-55be-9d26-5721da9bf432",
+      "module": "complaint",
+      "reporter_id": "aa495d24-e2b8-5bd2-af21-9d2252c4ac7e",
+      "text": "Factory ka rangeen pani seedha nale mein chhora ja raha hai, nale ka pani neela ho gaya hai aur machliyan mar rahi hain.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.998405,
+      "lng": 71.53656,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-17T10:15:00Z"
+    },
+    "expected": {
+      "category": "environment",
+      "severity": 4,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "44116250-6082-520f-adb5-20f06ce1389f",
+      "module": "complaint",
+      "reporter_id": "dcc2fc7e-c8f2-5bc4-bbd9-a5b2844b82ad",
+      "text": "خالی پلاٹ میں برسات کا پانی کئی ہفتوں سے کھڑا ہے۔ اس میں مچھر بہت زیادہ پیدا ہو رہے ہیں اور بچے بیمار ہو رہے ہیں۔",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.027121,
+      "lng": 71.536573,
+      "language": "ur",
+      "emergency": null,
+      "created_at": "2026-12-11T14:08:00Z"
+    },
+    "expected": {
+      "category": "environment",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "23a88ee5-156f-5f9c-a87b-1a3b6e121f55",
+      "module": "complaint",
+      "reporter_id": "bca56d53-a4f8-5753-93a1-1e77427bbfe8",
+      "text": "زموږ په سیمه کې د سړک غاړې ډېرې ونې پرې شوې دي او ځای ته نوې نېالګي نه دي کېښودل شوي.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.007942,
+      "lng": 71.555709,
+      "language": "ps",
+      "emergency": null,
+      "created_at": "2026-12-12T07:31:00Z"
+    },
+    "expected": {
+      "category": "environment",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "6da9eb16-9efa-5213-a13f-b6b4a21a0df7",
+      "module": "complaint",
+      "reporter_id": "182492c2-0cc3-5514-990c-c526222c22b5",
+      "text": "Black smoke from a brick kiln near the village covers the main road every morning. It is hard to breathe and drive.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.00807,
+      "lng": 71.546251,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-03T19:51:00Z"
+    },
+    "expected": {
+      "category": "environment",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "488528e6-9db9-5d26-abe1-46d3907ad500",
+      "module": "complaint",
+      "reporter_id": "d6c4a527-6f1d-5ee9-b084-8843f27fc601",
+      "text": "A pack of around eight stray dogs chases children on their way to school in our lane.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.036807,
+      "lng": 71.555528,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-07T15:15:00Z"
+    },
+    "expected": {
+      "category": "other",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "9649a056-e683-59e7-a7cb-e147bf279f7d",
+      "module": "complaint",
+      "reporter_id": "d84720d4-522b-5451-bb18-79a55aacb6eb",
+      "text": "Dukandaron ne footpath par saman rakh kar pura raasta band kar diya hai, paidal logon ko sarak par chalna parta hai.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.017714,
+      "lng": 71.517872,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-11T10:46:00Z"
+    },
+    "expected": {
+      "category": "other",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "641bf1d8-d7ce-5ae4-9f4c-a4cfbb2ab42b",
+      "module": "complaint",
+      "reporter_id": "2097501e-be94-518c-bad4-56e450b897f4",
+      "text": "رات بارہ بجے کے بعد بھی مسجد کے قریب شادی ہال میں بہت اونچی آواز میں میوزک چلتا ہے، سونا مشکل ہو گیا ہے۔",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.007633,
+      "lng": 71.526828,
+      "language": "ur",
+      "emergency": null,
+      "created_at": "2026-12-18T22:49:00Z"
+    },
+    "expected": {
+      "category": "other",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "8df03641-08bf-5929-9e4e-aca00a262241",
+      "module": "complaint",
+      "reporter_id": "3aadca23-51b6-5eda-bd82-134061d61ae4",
+      "text": "Problem here. Please check.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.998371,
+      "lng": 71.527248,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-17T07:17:00Z"
+    },
+    "expected": {
+      "category": "other",
+      "severity": 1,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "b5485106-1629-5470-b7a8-a0d6c2fe18ae",
+      "module": "complaint",
+      "reporter_id": "d55b418b-96ad-56c2-a09b-a8921dffc27e",
+      "text": "په اصلي سړک باندې آواره غواګانې ګرځي او ځینې وخت ټرافیک بندوي.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.036406,
+      "lng": 71.517478,
+      "language": "ps",
+      "emergency": null,
+      "created_at": "2026-12-07T08:40:00Z"
+    },
+    "expected": {
+      "category": "other",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "ea1f4db2-d64a-5f18-b2ca-00f96353c78a",
+      "module": "complaint",
+      "reporter_id": "6d86778e-3cea-5176-8d88-5ea0536b0b4c",
+      "text": "Deep pothole right in front of the school gate. Rickshaws swerve into oncoming traffic to avoid it.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.027008,
+      "lng": 71.517594,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-17T20:36:00Z"
+    },
+    "expected": {
+      "category": "road_damage",
+      "severity": 4,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "117b1781-411e-5239-af01-0437547e15ac",
+      "module": "complaint",
+      "reporter_id": "5341fbff-4cc0-52b1-a36f-52c3c20f2e75",
+      "text": "Pipe line dalne ke baad road khud kar chhor di gayi hai aur ab tak marammat nahi hui. Gaariyan bohat hichkole khati hain.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.017194,
+      "lng": 71.498499,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-17T21:13:00Z"
+    },
+    "expected": {
+      "category": "road_damage",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "f3987367-5e20-54c2-9df4-7790f0ac5ba8",
+      "module": "complaint",
+      "reporter_id": "47da3b2a-06c3-5314-9723-632fd24add60",
+      "text": "سڑک کا کنارہ بیٹھ گیا ہے اور بہت گہرا گڑھا بن گیا ہے، رات کو ایک گاڑی اس میں گر گئی۔ فوراً مرمت کی ضرورت ہے۔",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.026786,
+      "lng": 71.545848,
+      "language": "ur",
+      "emergency": null,
+      "created_at": "2026-12-18T20:05:00Z"
+    },
+    "expected": {
+      "category": "road_damage",
+      "severity": 5,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "1308dca8-ee66-5324-bd0a-fe3638597886",
+      "module": "complaint",
+      "reporter_id": "82488512-a6f9-58f8-b77d-ab025e1b6172",
+      "text": "زموږ د کوڅې په سړک کې ډېرې کوچنۍ کندې جوړې شوې دي او د ګاډو تګ راتګ ستونزمن دی.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.01772,
+      "lng": 71.508106,
+      "language": "ps",
+      "emergency": null,
+      "created_at": "2026-12-04T05:13:00Z"
+    },
+    "expected": {
+      "category": "road_damage",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "74637f8e-2e41-51ae-97f9-af403fcae784",
+      "module": "complaint",
+      "reporter_id": "55e4a219-7bf7-543a-a37b-320aa46b927d",
+      "text": "Main water pipe burst at the junction. Water has been flowing onto the road since morning and is entering shops.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.008074,
+      "lng": 71.536559,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-07T21:32:00Z"
+    },
+    "expected": {
+      "category": "water_leak",
+      "severity": 4,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "ab2de0c1-d307-52e8-bca0-18526c068e78",
+      "module": "complaint",
+      "reporter_id": "599f330f-9bc3-5eab-be5d-a9f6712d5d7c",
+      "text": "Gali ke valve se halka halka pani lagatar tapak raha hai, pani zaya ho raha hai.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.998648,
+      "lng": 71.555343,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-15T08:59:00Z"
+    },
+    "expected": {
+      "category": "water_leak",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "bbb4b87c-0f70-5956-9f61-951344f7d785",
+      "module": "complaint",
+      "reporter_id": "dff9d882-2628-5a80-a2cc-1838de90cd20",
+      "text": "زیر زمین پائپ لائن میں لیکیج ہے، دو ہفتے سے سڑک کے نیچے سے پانی نکل رہا ہے اور سڑک گیلی رہتی ہے۔",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.036815,
+      "lng": 71.508392,
+      "language": "ur",
+      "emergency": null,
+      "created_at": "2026-12-16T22:52:00Z"
+    },
+    "expected": {
+      "category": "water_leak",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "7ef99c77-76f3-579f-82de-a0d96a9fb132",
+      "module": "complaint",
+      "reporter_id": "f652346f-523d-5fde-9fb4-f035060997f8",
+      "text": "د اوبو لویه پایپ ماتې شوې ده او اوبه د څو ورځو راهیسې په کوڅه کې بهېږي.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.017446,
+      "lng": 71.54573,
+      "language": "ps",
+      "emergency": null,
+      "created_at": "2026-12-12T10:34:00Z"
+    },
+    "expected": {
+      "category": "water_leak",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "4b18b02b-f363-5d2c-a557-83ba94eb7cba",
+      "module": "complaint",
+      "reporter_id": "ebb6a943-1448-5949-88a4-5a774ef391c0",
+      "text": "Sewer manhole is overflowing on the main street and dirty water is spreading towards the houses.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.027382,
+      "lng": 71.498824,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-15T13:09:00Z"
+    },
+    "expected": {
+      "category": "sewerage",
+      "severity": 4,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "2cd25212-14b0-5a39-b260-90cd9162a425",
+      "module": "complaint",
+      "reporter_id": "bbae2e5e-8f69-5319-81dc-b7d0d8cac983",
+      "text": "Sarak ke beech mein manhole ka dhakkan nahi hai, bilkul khula hai. Raat ko koi bhi gir sakta hai, bachay yahan kheltay hain.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 33.998347,
+      "lng": 71.546098,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-16T05:42:00Z"
+    },
+    "expected": {
+      "category": "sewerage",
+      "severity": 5,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "454d150d-0652-5da3-8e3c-461ba5d26738",
+      "module": "complaint",
+      "reporter_id": "b6a2c91e-8e59-52ad-84b4-836df5f1304f",
+      "text": "سیوریج کا گندا پانی پینے کے پانی کی لائن میں مل رہا ہے۔ نل سے بدبودار اور گدلا پانی آ رہا ہے، لوگ بیمار ہو رہے ہیں۔",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.017396,
+      "lng": 71.526903,
+      "language": "ur",
+      "emergency": null,
+      "created_at": "2026-12-14T05:02:00Z"
+    },
+    "expected": {
+      "category": "sewerage",
+      "severity": 5,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "ce481713-4272-54f7-858d-2565b3485eba",
+      "module": "complaint",
+      "reporter_id": "3b132a59-3964-5b96-ad08-c8db14e7185c",
+      "text": "زموږ د کور مخې ته نالۍ بندې شوې ده او بد بوی راځي.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.017731,
+      "lng": 71.55526,
+      "language": "ps",
+      "emergency": null,
+      "created_at": "2026-12-05T13:50:00Z"
+    },
+    "expected": {
+      "category": "sewerage",
+      "severity": 2,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "29ee3f07-fea0-59cd-864f-669341bcc7a6",
+      "module": "complaint",
+      "reporter_id": "4fbd871c-fd86-575f-badd-7ed9e1a1ba15",
+      "text": "Streetlights on the whole lane have not worked for three days. It is very dark at night and women feel unsafe.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.036304,
+      "lng": 71.536357,
+      "language": "en",
+      "emergency": null,
+      "created_at": "2026-12-15T14:08:00Z"
+    },
+    "expected": {
+      "category": "streetlight",
+      "severity": 3,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "349cd00b-8820-51ce-8dbe-4b0df86747e5",
+      "module": "complaint",
+      "reporter_id": "228030a0-2dc1-5adb-9dd9-b723462a1373",
+      "text": "Gali ki ek light jalti bujhti rehti hai, barah e meherbani check kar len.",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.036586,
+      "lng": 71.546223,
+      "language": "roman_ur",
+      "emergency": null,
+      "created_at": "2026-12-09T19:35:00Z"
+    },
+    "expected": {
+      "category": "streetlight",
+      "severity": 1,
+      "duplicate_group": null
+    }
+  },
+  {
+    "report": {
+      "id": "79dc9957-9ed2-58a8-9a0f-f67ade2d2ddb",
+      "module": "complaint",
+      "reporter_id": "e0d682a7-9e8d-53d2-ba83-821bdc0254c6",
+      "text": "بجلی کے کھمبے سے تار ٹوٹ کر نیچے لٹک رہا ہے اور چنگاریاں نکل رہی ہیں۔ بارش میں بہت خطرناک ہے۔",
+      "voice_url": null,
+      "photo_urls": [],
+      "lat": 34.026908,
+      "lng": 71.508015,
+      "language": "ur",
+      "emergency": null,
+      "created_at": "2026-12-07T06:58:00Z"
+    },
+    "expected": {
+      "category": "streetlight",
+      "severity": 5,
+      "duplicate_group": null
+    }
+  }
+]
