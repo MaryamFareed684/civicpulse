@@ -170,7 +170,7 @@ def call_model(client, model, prompt, image_path=None):
     return response.text
 
 
-def analyze(client, model, report, image_path=None, attempts=3, photo_only=False):
+def analyze(client, model, report, image_path=None, attempts=4, photo_only=False):
     prompt = build_prompt(report, image_path is not None, photo_only)
     last_error = None
     for attempt in range(1, attempts + 1):
@@ -184,7 +184,9 @@ def analyze(client, model, report, image_path=None, attempts=3, photo_only=False
             if getattr(e, "code", None) in (400, 401, 403, 404):
                 break
             if attempt < attempts:
-                wait = 5 * attempt
+                # Busy or rate-limited servers need a longer pause than other errors.
+                busy = getattr(e, "code", None) in (429, 500, 502, 503, 504)
+                wait = (15 if busy else 5) * attempt
                 log(f"    attempt {attempt} failed ({type(e).__name__}: {e}); retrying in {wait}s")
                 time.sleep(wait)
     raise RuntimeError(f"{type(last_error).__name__}: {last_error}")
