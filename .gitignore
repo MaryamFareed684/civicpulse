@@ -167,3 +167,6 @@ __pycache__/
 .venv/
 __pycache__/
 .env
+# Local test photos (licence unknown, not committed)
+fixtures/complaints/photos/*
+!fixtures/complaints/photos/SOURCES.md
