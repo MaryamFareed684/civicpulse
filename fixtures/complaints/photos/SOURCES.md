@@ -15,5 +15,5 @@ with openly licensed or self-taken photos before any demo or publication.
 | 25 | m1_25_burst_pipe.jpg | Flooded street | Google Images, licence unknown |
 | 29 | m1_29_overflowing_manhole.jpg | Manhole overflowing | Google Images, licence unknown |
 | 30 | m1_30_open_manhole.jpg | Open manhole | Google Images, licence unknown |
-| 6 | (to be added) | Broken playground swings | Needs a licensed or own photo |
-| 35 | (to be added) | Hanging power wire | Needs a licensed or own photo |
+| 6 | m1_06_broken_swings.jpg | Playground swing with a broken mount | Web image, licence unknown. Local testing only. Replace before any demo. |
+| 35| m1_35_hanging_wire.jpg | Cables hanging from a concrete pole | Stock photo with watermark, found via web search. Local testing only. Replace before any demo. |
