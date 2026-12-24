@@ -1,6 +1,4 @@
-# CivicPulse Data Contracts (v1.1)
-
-**Version 1.1:** added rejected → reported (admin), volunteer after-photo upload, citizen visibility rules.
+# CivicPulse Data Contracts (v1)
 
 Put this file at `docs/contracts/contracts.md` in the repo.
 
@@ -203,7 +201,6 @@ Owner: Member 3
 |---|---|---|---|
 | `reported` | `verified` | officer, admin | |
 | `reported` | `rejected` | officer, admin | a note is required |
-| `rejected` | `reported` | admin | a note is required (undoes a wrong rejection) |
 | `verified` | `assigned` | officer, admin | `assigned_to` is set |
 | `assigned` | `in_progress` | officer, volunteer (emergency only), admin | |
 | `in_progress` | `resolved` | officer, admin | `resolution.after_photo_url` is set |
@@ -213,9 +210,9 @@ The AI only **suggests** (category, severity, department, resolution check). A h
 
 | Role | Can do |
 |---|---|
-| `citizen` | create reports, see their own reports; for their cases only the status, category, and status history (urgency_score, urgency_reasons, department_reason, assigned_to and report_ids are hidden) |
+| `citizen` | create reports, see their own reports and the status of their cases |
 | `officer` | see all complaint cases, approve, reassign, reject, resolve |
-| `volunteer` | see the emergency priority map, update emergency cases they are assigned (start work, upload the after photo); cannot mark a case resolved |
+| `volunteer` | see the emergency priority map, update emergency cases they are assigned |
 | `admin` | everything, plus switch emergency mode on or off |
 
 ---
@@ -256,7 +253,7 @@ Owner: Member 3
 | `GET /hotspots` | Member 2 | areas with repeated problems |
 | `GET /emergency/priority-map` | Member 2 | emergency cases ranked by urgency |
 | `POST /cases/{id}/transition` | Member 3 | change status (body: `to_status`, `note`) |
-| `POST /cases/{id}/resolution` | Member 3 | upload the after photo and run the AI check (officer, admin, or the assigned volunteer for emergency cases) |
+| `POST /cases/{id}/resolution` | Member 3 | upload the after photo and run the AI check |
 | `GET /analytics/summary` | Member 3 | pending cases and resolution times per department |
 | `GET /admin/emergency-mode` | Member 3 | current emergency setting |
 | `POST /admin/emergency-mode` | Member 3 | switch emergency mode on or off (admin only) |
