@@ -100,3 +100,29 @@ def transition_case(
         raise
 
     return {"case": updated_case, "event": event}
+
+
+@router.get("/cases/{case_id}/events")
+def get_case_events(
+    case_id: str,
+    user: CurrentUser = Depends(get_current_user),
+    store=Depends(get_store),
+):
+    """The history of a case, oldest first (contracts.md section 6)."""
+    case = store.get_case(case_id)
+    if case is None:
+        raise ApiError("case_not_found", f"No case with id {case_id}", 404)
+
+    can_see = user.role in ("officer", "admin") or (
+        user.role == "volunteer"
+        and case["module"] == "emergency"
+        and case["assigned_to"] == user.id
+    )
+    # Citizens will get a trimmed view (status history only, no actor ids or
+    # internal notes) in Week 3, once cases can be linked to who reported them.
+    if not can_see:
+        raise ApiError(
+            "forbidden_role", "Your role cannot see the history of this case", 403
+        )
+
+    return {"case_id": case_id, "events": store.list_events(case_id)}
