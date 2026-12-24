@@ -1,9 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Language, ReportDraft } from "../lib/types";
-
-const MAX_PHOTOS = 5;
+import {
+  MAX_PHOTOS,
+  MAX_TEXT_LENGTH,
+  MAX_VOICE_SECONDS,
+  hasErrors,
+  validatePhotoFile,
+  validateReport,
+  validateVoiceBlob,
+  type Coords,
+  type FieldErrors,
+} from "../lib/validation";
 
 const LANGUAGES: { value: Language; label: string }[] = [
   { value: "en", label: "English" },
@@ -14,47 +23,77 @@ const LANGUAGES: { value: Language; label: string }[] = [
 
 type Photo = { file: File; url: string };
 type Voice = { blob: Blob; url: string };
-type Coords = { lat: number; lng: number };
 
 const secondaryButton =
   "rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 disabled:opacity-50";
+const errorText = "mt-2 text-sm text-red-700";
 
 export default function ReportForm() {
   const [text, setText] = useState("");
   const [language, setLanguage] = useState<Language>("en");
   const [photos, setPhotos] = useState<Photo[]>([]);
+  const [photoProblems, setPhotoProblems] = useState<string[]>([]);
   const [voice, setVoice] = useState<Voice | null>(null);
   const [recording, setRecording] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [coords, setCoords] = useState<Coords | null>(null);
   const [locating, setLocating] = useState(false);
   const [locError, setLocError] = useState<string | null>(null);
-  const [formError, setFormError] = useState<string | null>(null);
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [draft, setDraft] = useState<ReportDraft | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+  const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Stop a running timer if the page is closed while recording
+  useEffect(() => {
+    return () => {
+      if (stopTimerRef.current) clearTimeout(stopTimerRef.current);
+    };
+  }, []);
+
+  function clearError(key: keyof FieldErrors) {
+    setErrors((old) => ({ ...old, [key]: undefined }));
+  }
 
   // ---------- Photos ----------
   function handlePhotos(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
     const room = MAX_PHOTOS - photos.length;
-    const added = files.slice(0, room).map((file) => ({
-      file,
-      url: URL.createObjectURL(file),
-    }));
-    setPhotos([...photos, ...added]);
+    const accepted: Photo[] = [];
+    const problems: string[] = [];
+
+    for (const file of files) {
+      const problem = validatePhotoFile(file);
+      if (problem) {
+        problems.push(`${file.name} ${problem}`);
+      } else if (accepted.length >= room) {
+        problems.push(`${file.name} was not added. You can add up to ${MAX_PHOTOS} photos.`);
+      } else {
+        accepted.push({ file, url: URL.createObjectURL(file) });
+      }
+    }
+
+    setPhotos([...photos, ...accepted]);
+    setPhotoProblems(problems);
+    if (accepted.length > 0) clearError("content");
     e.target.value = "";
   }
 
   function removePhoto(index: number) {
     URL.revokeObjectURL(photos[index].url);
     setPhotos(photos.filter((_, i) => i !== index));
+    setPhotoProblems([]);
   }
 
   // ---------- Voice note ----------
   async function startRecording() {
     setVoiceError(null);
+    if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices) {
+      setVoiceError("Your browser cannot record audio. Please type your report instead.");
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream);
@@ -63,18 +102,26 @@ export default function ReportForm() {
         if (e.data.size > 0) chunksRef.current.push(e.data);
       };
       recorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, {
-          type: recorder.mimeType || "audio/webm",
-        });
+        stream.getTracks().forEach((t) => t.stop());
+        // "audio/webm;codecs=opus" becomes "audio/webm" so storage accepts it
+        const mime = (recorder.mimeType || "audio/webm").split(";")[0];
+        const blob = new Blob(chunksRef.current, { type: mime });
+        const problem = validateVoiceBlob(blob);
+        if (problem) {
+          setVoiceError(problem);
+          return;
+        }
         setVoice((old) => {
           if (old) URL.revokeObjectURL(old.url);
           return { blob, url: URL.createObjectURL(blob) };
         });
-        stream.getTracks().forEach((t) => t.stop());
+        clearError("content");
       };
       recorder.start();
       recorderRef.current = recorder;
       setRecording(true);
+      // Stop automatically so a recording cannot run forever
+      stopTimerRef.current = setTimeout(stopRecording, MAX_VOICE_SECONDS * 1000);
     } catch {
       setVoiceError(
         "Could not use the microphone. Please allow microphone access and try again."
@@ -83,13 +130,20 @@ export default function ReportForm() {
   }
 
   function stopRecording() {
-    recorderRef.current?.stop();
+    if (stopTimerRef.current) {
+      clearTimeout(stopTimerRef.current);
+      stopTimerRef.current = null;
+    }
+    if (recorderRef.current && recorderRef.current.state !== "inactive") {
+      recorderRef.current.stop();
+    }
     setRecording(false);
   }
 
   function removeVoice() {
     if (voice) URL.revokeObjectURL(voice.url);
     setVoice(null);
+    setVoiceError(null);
   }
 
   // ---------- Location ----------
@@ -106,11 +160,16 @@ export default function ReportForm() {
           lat: Number(pos.coords.latitude.toFixed(6)),
           lng: Number(pos.coords.longitude.toFixed(6)),
         });
+        clearError("location");
         setLocating(false);
       },
-      () => {
+      (err) => {
         setLocError(
-          "Could not get your location. Please allow location access and try again."
+          err.code === err.PERMISSION_DENIED
+            ? "Location access was blocked. Please allow location access in your browser and try again."
+            : err.code === err.TIMEOUT
+            ? "Getting your location took too long. Please try again."
+            : "Could not get your location. Please try again."
         );
         setLocating(false);
       },
@@ -121,14 +180,16 @@ export default function ReportForm() {
   // ---------- Submit (nothing is saved yet) ----------
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setFormError(null);
 
-    if (!text.trim() && photos.length === 0 && !voice) {
-      setFormError("Please add a description, a photo, or a voice note.");
-      return;
-    }
-    if (!coords) {
-      setFormError("Please share the location of the problem.");
+    const found = validateReport({
+      text,
+      photoCount: photos.length,
+      hasVoice: voice !== null,
+      coords,
+    });
+    setErrors(found);
+    if (hasErrors(found) || !coords) {
+      setDraft(null);
       return;
     }
 
@@ -147,12 +208,28 @@ export default function ReportForm() {
     });
   }
 
+  const errorList = [errors.content, errors.text, errors.location].filter(
+    (m): m is string => Boolean(m)
+  );
+
   return (
     <div className="space-y-8">
       <form
         onSubmit={handleSubmit}
+        noValidate
         className="space-y-6 rounded-xl border border-slate-200 bg-white p-6"
       >
+        {errorList.length > 0 && (
+          <div role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">
+            <p className="font-semibold">Please fix the following:</p>
+            <ul className="mt-1 list-disc pl-5">
+              {errorList.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {/* Description */}
         <div>
           <label htmlFor="text" className="block text-sm font-semibold">
@@ -162,10 +239,23 @@ export default function ReportForm() {
             id="text"
             rows={4}
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            maxLength={MAX_TEXT_LENGTH + 200}
+            onChange={(e) => {
+              setText(e.target.value);
+              clearError("text");
+              if (e.target.value.trim()) clearError("content");
+            }}
+            aria-invalid={Boolean(errors.text || errors.content)}
             placeholder="What is the problem and where is it?"
-            className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 placeholder:text-slate-400"
+            className={`mt-2 w-full rounded-lg border bg-white p-3 text-slate-900 placeholder:text-slate-400 ${
+              errors.text || errors.content ? "border-red-500" : "border-slate-300"
+            }`}
           />
+          <p className="mt-1 text-xs text-slate-500">
+            {text.trim().length} / {MAX_TEXT_LENGTH} characters
+          </p>
+          {errors.text && <p className={errorText}>{errors.text}</p>}
+
           <label htmlFor="language" className="mt-3 block text-sm font-semibold">
             Language of your description
           </label>
@@ -186,17 +276,24 @@ export default function ReportForm() {
         {/* Photos */}
         <div>
           <label htmlFor="photos" className="block text-sm font-semibold">
-            Photos (up to {MAX_PHOTOS})
+            Photos (up to {MAX_PHOTOS}, JPG, PNG or WebP, 10 MB each)
           </label>
           <input
             id="photos"
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp"
             multiple
             onChange={handlePhotos}
             disabled={photos.length >= MAX_PHOTOS}
             className="mt-2 block w-full text-sm text-slate-700"
           />
+          {photoProblems.length > 0 && (
+            <ul role="alert" className="mt-2 list-disc pl-5 text-sm text-red-700">
+              {photoProblems.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          )}
           {photos.length > 0 && (
             <ul className="mt-3 grid grid-cols-3 gap-3">
               {photos.map((p, i) => (
@@ -222,7 +319,9 @@ export default function ReportForm() {
 
         {/* Voice note */}
         <div>
-          <p className="text-sm font-semibold">Voice note</p>
+          <p className="text-sm font-semibold">
+            Voice note (up to {MAX_VOICE_SECONDS / 60} minutes)
+          </p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             {!recording ? (
               <button type="button" onClick={startRecording} className={secondaryButton}>
@@ -237,20 +336,18 @@ export default function ReportForm() {
                 Stop recording
               </button>
             )}
-            {recording && (
-              <span className="text-sm text-red-700">Recording...</span>
-            )}
+            {recording && <span className="text-sm text-red-700">Recording...</span>}
             {voice && !recording && (
               <button type="button" onClick={removeVoice} className={secondaryButton}>
                 Delete voice note
               </button>
             )}
           </div>
-          {voice && !recording && (
-            <audio controls src={voice.url} className="mt-3 w-full" />
-          )}
+          {voice && !recording && <audio controls src={voice.url} className="mt-3 w-full" />}
           {voiceError && (
-            <p className="mt-2 text-sm text-red-700">{voiceError}</p>
+            <p role="alert" className={errorText}>
+              {voiceError}
+            </p>
           )}
         </div>
 
@@ -276,14 +373,9 @@ export default function ReportForm() {
               </span>
             )}
           </div>
-          {locError && <p className="mt-2 text-sm text-red-700">{locError}</p>}
+          {locError && <p className={errorText}>{locError}</p>}
+          {errors.location && <p className={errorText}>{errors.location}</p>}
         </div>
-
-        {formError && (
-          <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
-            {formError}
-          </p>
-        )}
 
         <button
           type="submit"
@@ -295,9 +387,7 @@ export default function ReportForm() {
 
       {draft && (
         <section className="rounded-xl border border-amber-300 bg-amber-50 p-4">
-          <h2 className="font-semibold text-amber-900">
-            Draft report (not saved yet)
-          </h2>
+          <h2 className="font-semibold text-amber-900">Draft report (not saved yet)</h2>
           <p className="mt-1 text-sm text-amber-900">
             This is the data the form will send once saving is connected. It
             follows the Report format in contracts.md.
