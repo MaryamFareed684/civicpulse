@@ -62,7 +62,15 @@ def transition_case(
     if from_status == "resolved":  # reopened
         updates["resolved_at"] = None
 
-    updated_case = store.update_case(case_id, updates)
+    # expected_status makes the update fail if someone else changed the case
+    # between our read above and this write
+    updated_case = store.update_case(case_id, updates, expected_status=from_status)
+    if updated_case is None:
+        raise ApiError(
+            "invalid_status_transition",
+            "This case was just changed by someone else. Reload it and try again",
+            409,
+        )
 
     event = {
         "id": str(uuid.uuid4()),
@@ -74,6 +82,21 @@ def transition_case(
         "note": body.note,
         "created_at": now,
     }
-    store.add_event(event)
+    try:
+        store.add_event(event)
+    except ApiError:
+        # Best effort: put the case back, so status and history never disagree
+        try:
+            store.update_case(
+                case_id,
+                {
+                    "status": from_status,
+                    "assigned_to": case["assigned_to"],
+                    "resolved_at": case["resolved_at"],
+                },
+            )
+        except ApiError:
+            pass
+        raise
 
     return {"case": updated_case, "event": event}
