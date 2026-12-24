@@ -1,8 +1,11 @@
+from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from complaints.router import router as complaints_router
 from shared.errors import ApiError
+
+load_dotenv()  # reads api/.env (SUPABASE_URL, SUPABASE_SECRET_KEY, STORE_MODE ...)
 
 app = FastAPI(
     title="CivicPulse API",

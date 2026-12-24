@@ -6,8 +6,11 @@ server restarts. Later we write a Supabase version with the SAME method names
 (get_case, update_case, add_event, list_events) and swap it in get_store().
 """
 import copy
+import os
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
+
+from shared.errors import ApiError
 
 # Fixed ids for the mock cases, so examples and tests can refer to them
 COMPLAINT_CASE_ID = "9c1e7b44-3333-4d5e-b7a8-2f3e4d5c6b7a"
@@ -58,9 +61,16 @@ class InMemoryCaseStore:
         case = self.cases.get(case_id)
         return copy.deepcopy(case) if case else None
 
-    def update_case(self, case_id: str, fields: dict) -> dict:
-        self.cases[case_id].update(fields)
-        return copy.deepcopy(self.cases[case_id])
+    def update_case(
+        self, case_id: str, fields: dict, expected_status: Optional[str] = None
+    ) -> Optional[dict]:
+        """Update a case. With expected_status the update only happens if the
+        case still has that status. Returns the updated case, or None."""
+        case = self.cases[case_id]
+        if expected_status and case["status"] != expected_status:
+            return None
+        case.update(fields)
+        return copy.deepcopy(case)
 
     def add_event(self, event: dict) -> None:
         self.events.append(event)
@@ -101,8 +111,22 @@ def make_seed_store() -> InMemoryCaseStore:
     return store
 
 
-_store = make_seed_store()
+_store = None
 
 
-def get_store() -> InMemoryCaseStore:
+def get_store():
+    """STORE_MODE=memory (default) uses the mock cases above.
+    STORE_MODE=supabase uses the real database (needs SUPABASE_URL and
+    SUPABASE_SECRET_KEY in api/.env)."""
+    global _store
+    if _store is None:
+        mode = os.getenv("STORE_MODE", "memory")
+        if mode == "supabase":
+            from shared.supabase_store import SupabaseCaseStore
+
+            _store = SupabaseCaseStore.from_env()
+        elif mode == "memory":
+            _store = make_seed_store()
+        else:
+            raise ApiError("database_error", f"Unknown STORE_MODE '{mode}'", 500)
     return _store

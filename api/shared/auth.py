@@ -12,6 +12,7 @@ from typing import Optional
 from fastapi import Header
 
 from shared.errors import ApiError
+from shared.supabase_store import is_uuid
 
 ROLES = {"citizen", "officer", "volunteer", "admin"}
 
@@ -36,4 +37,10 @@ def get_current_user(
         )
     if x_user_role not in ROLES:
         raise ApiError("unauthenticated", f"Unknown role '{x_user_role}'", 401)
+    # The database stores the actor as a UUID, so a made-up name like
+    # "officer-1" only works with the in-memory store.
+    if os.getenv("STORE_MODE", "memory") == "supabase" and not is_uuid(x_user_id):
+        raise ApiError(
+            "unauthenticated", "X-User-Id must be a UUID when the database is connected", 401
+        )
     return CurrentUser(id=x_user_id, role=x_user_role)
