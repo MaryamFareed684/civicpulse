@@ -5,18 +5,11 @@ workflow and the UI all call check_transition() so the rules live in one place.
 """
 from typing import List, Optional
 
+from shared.errors import ApiError
 
-class TransitionError(Exception):
+
+class TransitionError(ApiError):
     """A rejected status change. Maps to the contract's error format."""
-
-    def __init__(self, code: str, message: str, status_code: int = 400):
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.status_code = status_code
-
-    def to_dict(self) -> dict:
-        return {"error": {"code": self.code, "message": self.message}}
 
 
 # (from_status, to_status) -> who may do it and what must be present

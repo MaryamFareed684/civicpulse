@@ -1,0 +1,79 @@
+"""Status-change endpoint (Member 3), contracts.md sections 6, 7 and 10."""
+import uuid
+from typing import Optional
+
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel
+
+from shared.auth import CurrentUser, get_current_user
+from shared.errors import ApiError
+from shared.status_rules import check_transition
+from shared.store import get_store, utc_now
+
+router = APIRouter()
+
+
+class TransitionRequest(BaseModel):
+    to_status: str
+    note: Optional[str] = None
+    assigned_to: Optional[str] = None  # only used when moving to "assigned"
+
+
+@router.post("/cases/{case_id}/transition")
+def transition_case(
+    case_id: str,
+    body: TransitionRequest,
+    user: CurrentUser = Depends(get_current_user),
+    store=Depends(get_store),
+):
+    case = store.get_case(case_id)
+    if case is None:
+        raise ApiError("case_not_found", f"No case with id {case_id}", 404)
+
+    from_status = case["status"]
+
+    # Only a move TO "assigned" may set the assignee. For every other move the
+    # stored assignee stays, so a volunteer cannot sneak in their own id.
+    if body.to_status == "assigned":
+        new_assigned_to = body.assigned_to or case["assigned_to"]
+    else:
+        new_assigned_to = case["assigned_to"]
+
+    resolution = case.get("resolution") or {}
+
+    # Raises TransitionError (with the right code and HTTP status) if not allowed
+    check_transition(
+        from_status=from_status,
+        to_status=body.to_status,
+        actor_role=user.role,
+        actor_id=user.id,
+        module=case["module"],
+        assigned_to=new_assigned_to,
+        note=body.note,
+        after_photo_url=resolution.get("after_photo_url"),
+    )
+
+    now = utc_now()
+    updates = {"status": body.to_status, "updated_at": now}
+    if body.to_status == "assigned":
+        updates["assigned_to"] = new_assigned_to
+    if body.to_status == "resolved":
+        updates["resolved_at"] = now
+    if from_status == "resolved":  # reopened
+        updates["resolved_at"] = None
+
+    updated_case = store.update_case(case_id, updates)
+
+    event = {
+        "id": str(uuid.uuid4()),
+        "case_id": case_id,
+        "from_status": from_status,
+        "to_status": body.to_status,
+        "actor_id": user.id,
+        "actor_role": user.role,
+        "note": body.note,
+        "created_at": now,
+    }
+    store.add_event(event)
+
+    return {"case": updated_case, "event": event}
