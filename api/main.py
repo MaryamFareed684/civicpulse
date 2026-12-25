@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from reports.router import router as reports_router
 
 from complaints.router import router as complaints_router
 from shared.errors import ApiError
@@ -26,3 +27,4 @@ def health_check():
 
 
 app.include_router(complaints_router)
+app.include_router(reports_router)
