@@ -5,3 +5,5 @@ langgraph
 pytest
 
 httpx
+google-genai>=1.0
+httpx
