@@ -20,3 +20,8 @@ create index if not exists ai_results_review_idx on public.ai_results (needs_hum
 
 -- No policies on purpose: only the API (server key) reads and writes this table.
 alter table public.ai_results enable row level security;
+
+-- The API uses the secret key (service_role), which needs explicit permission on each table.
+-- "reports" belongs to schema.sql (Member 2); the grant is kept here until it moves there.
+grant select, insert, update, delete on public.reports to service_role;
+grant select, insert, update, delete on public.ai_results to service_role;
