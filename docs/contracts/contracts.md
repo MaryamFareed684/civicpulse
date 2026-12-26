@@ -1,4 +1,10 @@
-# CivicPulse Data Contracts (v1)
+# CivicPulse Data Contracts (v1.3)
+
+**Version 1.3:** added the `database_error` code and `GET /cases/{id}/events`.
+
+**Version 1.2:** added optional `assigned_to` in the transition body and the list of API error codes.
+
+**Version 1.1:** added rejected → reported (admin), volunteer after-photo upload, citizen visibility rules.
 
 Put this file at `docs/contracts/contracts.md` in the repo.
 
@@ -23,6 +29,21 @@ These contracts define the shape of the data that moves between the three parts 
 ```json
 { "error": { "code": "invalid_status_transition", "message": "Cannot move from reported to resolved" } }
 ```
+
+Error codes used so far:
+
+| Code | HTTP status | Meaning |
+|---|---|---|
+| `invalid_status_transition` | 409 | That move is not in the status table (section 7) |
+| `forbidden_role` | 403 | This role (or this user) may not do that |
+| `note_required` | 400 | This move needs a note |
+| `assigned_to_required` | 400 | Moving to `assigned` needs an assignee |
+| `after_photo_required` | 400 | Marking a case `resolved` needs an after photo |
+| `case_not_found` | 404 | No case with that id |
+| `unauthenticated` | 401 | Missing or invalid login |
+| `database_error` | 502 (500 if not configured) | The database could not be reached or refused the request |
+
+New codes must be added to this table in the same PR that introduces them.
 
 ---
 
@@ -201,7 +222,8 @@ Owner: Member 3
 |---|---|---|---|
 | `reported` | `verified` | officer, admin | |
 | `reported` | `rejected` | officer, admin | a note is required |
-| `verified` | `assigned` | officer, admin | `assigned_to` is set |
+| `rejected` | `reported` | admin | a note is required (undoes a wrong rejection) |
+| `verified` | `assigned` | officer, admin | `assigned_to` is set (sent in the request body, or already on the case) |
 | `assigned` | `in_progress` | officer, volunteer (emergency only), admin | |
 | `in_progress` | `resolved` | officer, admin | `resolution.after_photo_url` is set |
 | `resolved` | `in_progress` | officer, admin | reopening, a note is required |
@@ -210,9 +232,9 @@ The AI only **suggests** (category, severity, department, resolution check). A h
 
 | Role | Can do |
 |---|---|
-| `citizen` | create reports, see their own reports and the status of their cases |
+| `citizen` | create reports, see their own reports; for their cases only the status, category, and status history (urgency_score, urgency_reasons, department_reason, assigned_to and report_ids are hidden) |
 | `officer` | see all complaint cases, approve, reassign, reject, resolve |
-| `volunteer` | see the emergency priority map, update emergency cases they are assigned |
+| `volunteer` | see the emergency priority map, update emergency cases they are assigned (start work, upload the after photo); cannot mark a case resolved |
 | `admin` | everything, plus switch emergency mode on or off |
 
 ---
@@ -252,8 +274,9 @@ Owner: Member 3
 | `GET /cases/{id}` | Member 2 | one case with its reports and events |
 | `GET /hotspots` | Member 2 | areas with repeated problems |
 | `GET /emergency/priority-map` | Member 2 | emergency cases ranked by urgency |
-| `POST /cases/{id}/transition` | Member 3 | change status (body: `to_status`, `note`) |
-| `POST /cases/{id}/resolution` | Member 3 | upload the after photo and run the AI check |
+| `POST /cases/{id}/transition` | Member 3 | change status (body: `to_status`, `note`, and `assigned_to` when moving to `assigned`) |
+| `GET /cases/{id}/events` | Member 3 | history of a case, oldest first (officer, admin, or the assigned volunteer for emergency cases) |
+| `POST /cases/{id}/resolution` | Member 3 | upload the after photo and run the AI check (officer, admin, or the assigned volunteer for emergency cases) |
 | `GET /analytics/summary` | Member 3 | pending cases and resolution times per department |
 | `GET /admin/emergency-mode` | Member 3 | current emergency setting |
 | `POST /admin/emergency-mode` | Member 3 | switch emergency mode on or off (admin only) |
