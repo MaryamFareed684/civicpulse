@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 
 from reports.analysis import AnalysisConfigError, AnalysisSkipped
 from reports.router import get_analyzer, router
+from reports.uploads import get_media_checker
 from reports.store import InMemoryReportStore, get_report_store
 from shared.errors import ApiError
 
@@ -60,6 +61,7 @@ def make_client(analyzer=fake_ai):
     store = InMemoryReportStore()
     app.dependency_overrides[get_report_store] = lambda: store
     app.dependency_overrides[get_analyzer] = lambda: analyzer
+    app.dependency_overrides[get_media_checker] = lambda: (lambda url, user_id: True)
     return TestClient(app), store
 
 
