@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from reports.router import router as reports_router
+from fastapi.middleware.cors import CORSMiddleware
 
 from complaints.router import router as complaints_router
 from shared.errors import ApiError
@@ -13,7 +14,12 @@ app = FastAPI(
     version="0.1.0",
     description="Workflow and resolution API for CivicPulse",
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.exception_handler(ApiError)
 async def api_error_handler(request: Request, exc: ApiError):
