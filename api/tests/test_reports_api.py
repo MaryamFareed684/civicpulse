@@ -213,6 +213,11 @@ def test_my_reports_lists_only_my_reports_newest_first():
     assert client.get("/my/reports?limit=0", headers=headers()).status_code == 422
 
 
+def test_my_reports_needs_a_uuid_user_id():
+    client, _ = make_client()
+    assert_contract_error(client.get("/my/reports", headers=headers(user_id="abc")), 400, "invalid_user_id")
+
+
 # ------------------------------------------------------------------ POST /reports/{id}/analyze
 
 def test_officer_can_run_the_analysis_again():
