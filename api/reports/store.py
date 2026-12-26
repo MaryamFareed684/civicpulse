@@ -6,8 +6,12 @@ connected. It forgets everything when the server restarts. Later we write a
 Supabase version with the SAME method names and swap it in get_report_store().
 """
 import copy
+import logging
+import os
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
+
+uvicorn_log = logging.getLogger("uvicorn.error")  # shows up in the server window
 
 
 def utc_now() -> str:
@@ -40,8 +44,39 @@ class InMemoryReportStore:
         return copy.deepcopy(result) if result else None
 
 
-_store = InMemoryReportStore()
+_store = None
 
 
-def get_report_store() -> InMemoryReportStore:
+def make_store():
+    """Pick the store from .env.
+
+    REPORT_STORE=memory    always use memory
+    REPORT_STORE=supabase  always use the database (needs the two settings below)
+    not set                use the database if SUPABASE_URL and SUPABASE_SECRET_KEY are set,
+                           otherwise memory
+    """
+    from reports.analysis import load_env
+
+    load_env()
+    mode = os.getenv("REPORT_STORE", "").strip().lower()
+    url = os.getenv("SUPABASE_URL", "").strip()
+    key = os.getenv("SUPABASE_SECRET_KEY", "").strip()
+
+    if mode == "memory" or (mode == "" and not (url and key)):
+        uvicorn_log.warning("Report store: MEMORY. Reports are lost when the server stops. "
+                            "Set SUPABASE_URL and SUPABASE_SECRET_KEY in .env to use the database.")
+        return InMemoryReportStore()
+    if not (url and key):
+        raise RuntimeError("REPORT_STORE=supabase needs SUPABASE_URL and SUPABASE_SECRET_KEY in .env")
+
+    from reports.supabase_store import SupabaseReportStore
+
+    uvicorn_log.info("Report store: SUPABASE (%s)", url)
+    return SupabaseReportStore(url, key)
+
+
+def get_report_store():
+    global _store
+    if _store is None:
+        _store = make_store()
     return _store

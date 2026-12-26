@@ -62,6 +62,13 @@ def load_report_for(user: CurrentUser, report_id: str, store) -> dict:
     return report
 
 
+def require_uuid(user: CurrentUser) -> str:
+    try:
+        return str(uuid.UUID(user.id))
+    except ValueError:
+        raise ApiError("invalid_user_id", "X-User-Id must be a UUID", 400)
+
+
 def run_analysis(report: dict, store, analyzer) -> None:
     """Runs after the response is sent. A failure never loses the report."""
     try:
@@ -84,10 +91,7 @@ def create_report(
 ):
     if user.role not in CAN_SUBMIT:
         raise ApiError("forbidden", "Only citizens can submit reports", 403)
-    try:
-        reporter_id = str(uuid.UUID(user.id))
-    except ValueError:
-        raise ApiError("invalid_user_id", "X-User-Id must be a UUID", 400)
+    reporter_id = require_uuid(user)
     try:
         data = ReportCreate.model_validate(payload)
     except ValidationError as e:
@@ -128,7 +132,7 @@ def my_reports(
     user: CurrentUser = Depends(get_current_user),
     store=Depends(get_report_store),
 ):
-    reports = store.list_reports_for_reporter(user.id, limit)
+    reports = store.list_reports_for_reporter(require_uuid(user), limit)
     return {
         "reports": [
             {"report": r, "ai_result": view_ai_result(store.get_ai_result(r["id"]), user.role)}
