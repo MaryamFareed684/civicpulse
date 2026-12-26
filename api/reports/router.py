@@ -1,5 +1,6 @@
 """Report endpoints (Member 1), contracts.md sections 3, 4 and 10.
 
+POST /uploads               store one photo or voice note, returns its web address
 POST /reports               submit a report (saved at once, AI analysis runs after)
 GET  /reports/{id}          one report with its AIResult
 GET  /my/reports            the logged-in user's reports, newest first
@@ -16,15 +17,17 @@ from fastapi import APIRouter, BackgroundTasks, Body, Depends, Query
 from pydantic import ValidationError
 
 from reports.analysis import AnalysisConfigError, AnalysisSkipped, analyze_report
+from reports.common import CAN_SUBMIT, require_uuid
 from reports.schemas import ReportCreate, first_error_message
 from reports.store import get_report_store, utc_now
+from reports.uploads import get_media_checker, router as uploads_router
 from shared.auth import CurrentUser, get_current_user
 from shared.errors import ApiError
 
 log = logging.getLogger("civicpulse.reports")
 router = APIRouter()
+router.include_router(uploads_router)  # POST /uploads
 
-CAN_SUBMIT = {"citizen", "admin"}
 FULL_AI_VIEW = {"officer", "admin"}
 
 
@@ -62,13 +65,6 @@ def load_report_for(user: CurrentUser, report_id: str, store) -> dict:
     return report
 
 
-def require_uuid(user: CurrentUser) -> str:
-    try:
-        return str(uuid.UUID(user.id))
-    except ValueError:
-        raise ApiError("invalid_user_id", "X-User-Id must be a UUID", 400)
-
-
 def run_analysis(report: dict, store, analyzer) -> None:
     """Runs after the response is sent. A failure never loses the report."""
     try:
@@ -88,6 +84,7 @@ def create_report(
     user: CurrentUser = Depends(get_current_user),
     store=Depends(get_report_store),
     analyzer=Depends(get_analyzer),
+    media_ok=Depends(get_media_checker),
 ):
     if user.role not in CAN_SUBMIT:
         raise ApiError("forbidden", "Only citizens can submit reports", 403)
@@ -96,6 +93,12 @@ def create_report(
         data = ReportCreate.model_validate(payload)
     except ValidationError as e:
         raise ApiError("invalid_report", first_error_message(e), 422)
+
+    # Photos and the voice note must be files this user uploaded through /uploads
+    if any(not media_ok(u, reporter_id) for u in data.photo_urls):
+        raise ApiError("invalid_report", "photo_urls: photos must be uploaded through CivicPulse first", 422)
+    if data.voice_url and not media_ok(data.voice_url, reporter_id):
+        raise ApiError("invalid_report", "voice_url: the voice note must be uploaded through CivicPulse first", 422)
 
     report = {
         "id": str(uuid.uuid4()),
