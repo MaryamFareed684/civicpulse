@@ -126,3 +126,9 @@ def get_case_events(
         )
 
     return {"case_id": case_id, "events": store.list_events(case_id)}
+
+
+@router.get("/me")
+def who_am_i(user: CurrentUser = Depends(get_current_user)):
+    """Who is logged in? The web app uses this to decide which buttons to show."""
+    return {"id": user.id, "role": user.role}
