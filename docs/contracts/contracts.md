@@ -42,6 +42,7 @@ Error codes used so far:
 | `case_not_found` | 404 | No case with that id |
 | `unauthenticated` | 401 | Missing or invalid login |
 | `database_error` | 502 (500 if not configured) | The database could not be reached or refused the request |
+| `invalid_filter` | 400 | A filter on a list endpoint has a wrong value (for example a bad `bbox`) |
 
 New codes must be added to this table in the same PR that introduces them.
 
@@ -270,8 +271,8 @@ Owner: Member 3
 | `POST /reports` | Member 1 | submit a report |
 | `GET /reports/{id}` | Member 1 | get one report with its AIResult |
 | `GET /my/reports` | Member 1 | the logged-in citizen's reports |
-| `GET /cases` | Member 2 | list cases (filters: `module`, `status`, `category`, `department`, `bbox`) |
-| `GET /cases/{id}` | Member 2 | one case with its reports and events |
+| `GET /cases` | Member 2 | list cases, most urgent first, as `{ "cases": [Case] }` (filters: `module`, `status`, `category`, `department`, `bbox`; paging: `limit` up to 500, `offset`). `bbox` is `min_lng,min_lat,max_lng,max_lat`. Officers see complaint cases, volunteers their assigned emergency cases, admins all. |
+| `GET /cases/{id}` | Member 2 | one case with its reports and events, as `{ "case": Case, "reports": [{ "report": Report, "ai_result": AIResult or null }], "events": [CaseEvent] }` |
 | `GET /hotspots` | Member 2 | areas with repeated problems |
 | `GET /emergency/priority-map` | Member 2 | emergency cases ranked by urgency |
 | `POST /cases/{id}/transition` | Member 3 | change status (body: `to_status`, `note`, and `assigned_to` when moving to `assigned`) |
