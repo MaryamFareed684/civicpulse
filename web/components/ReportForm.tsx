@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiRequestError, createReport, getReport, uploadFile } from "../lib/api";
 import { categoryLabel } from "../lib/categories";
+import { QUALITY_MESSAGES, checkPhotoQuality, type QualityIssue } from "../lib/photoQuality";
 import type { AiResultView, Language, ReportResponse } from "../lib/types";
 import {
   MAX_PHOTOS,
@@ -26,7 +27,12 @@ const LANGUAGES: { value: Language; label: string }[] = [
 const POLL_EVERY_MS = 3000;
 const POLL_TIMES = 10;
 
-type Photo = { file: File; url: string };
+type Photo = {
+  file: File;
+  url: string;
+  status: "checking" | "ok" | QualityIssue; // result of the quality check
+  acknowledged: boolean; // the citizen chose "Use anyway"
+};
 type Voice = { blob: Blob; url: string };
 type Saved = { response: ReportResponse; ai: AiResultView | null; analysing: boolean };
 
@@ -94,20 +100,39 @@ export default function ReportForm() {
       } else if (accepted.length >= room) {
         problems.push(`${file.name} was not added. You can add up to ${MAX_PHOTOS} photos.`);
       } else {
-        accepted.push({ file, url: URL.createObjectURL(file) });
+        accepted.push({
+          file,
+          url: URL.createObjectURL(file),
+          status: "checking",
+          acknowledged: false,
+        });
       }
     }
 
-    setPhotos([...photos, ...accepted]);
+    setPhotos((old) => [...old, ...accepted]);
     setPhotoProblems(problems);
     if (accepted.length > 0) clearError("content");
     e.target.value = "";
+    for (const photo of accepted) void runQualityCheck(photo.url, photo.file);
+  }
+
+  // Looks at the photo in the browser (too dark, blurry, empty) before anything is uploaded
+  async function runQualityCheck(url: string, file: File) {
+    const issue = await checkPhotoQuality(file);
+    if (!mountedRef.current) return;
+    setPhotos((old) => old.map((p) => (p.url === url ? { ...p, status: issue ?? "ok" } : p)));
+  }
+
+  function keepPhotoAnyway(url: string) {
+    setPhotos((old) => old.map((p) => (p.url === url ? { ...p, acknowledged: true } : p)));
+    clearError("photos");
   }
 
   function removePhoto(index: number) {
     URL.revokeObjectURL(photos[index].url);
     setPhotos(photos.filter((_, i) => i !== index));
     setPhotoProblems([]);
+    clearError("photos");
   }
 
   // ---------- Voice note ----------
@@ -245,6 +270,17 @@ export default function ReportForm() {
       photoCount: photos.length,
       hasVoice: voice !== null,
       coords,
+      photoStatus: {
+        checking: photos.filter((p) => p.status === "checking").length,
+        // a problem counts as answered only if the citizen chose "Use anyway"
+        // ("could not be opened" photos can never be used)
+        flagged: photos.filter(
+          (p) =>
+            p.status !== "checking" &&
+            p.status !== "ok" &&
+            !(p.acknowledged && p.status !== "unreadable")
+        ).length,
+      },
     });
     setErrors(found);
     if (hasErrors(found) || !coords) return;
@@ -287,7 +323,7 @@ export default function ReportForm() {
     }
   }
 
-  const errorList = [errors.content, errors.text, errors.location, submitError].filter(
+  const errorList = [errors.content, errors.text, errors.photos, errors.location, submitError].filter(
     (m): m is string => Boolean(m)
   );
 
@@ -431,6 +467,31 @@ export default function ReportForm() {
                 >
                   Remove
                 </button>
+                {p.status === "checking" && (
+                  <p className="mt-1 text-xs text-slate-500">Checking photo...</p>
+                )}
+                {p.status !== "checking" && p.status !== "ok" && !p.acknowledged && (
+                  <div role="alert" className="mt-1 rounded bg-amber-50 p-2 text-xs text-amber-900">
+                    <p>{QUALITY_MESSAGES[p.status]}</p>
+                    {p.status !== "unreadable" && (
+                      <>
+                        <p className="mt-1">
+                          Please retake it, or use it if the problem is hard to photograph.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => keepPhotoAnyway(p.url)}
+                          className="mt-1 font-semibold underline"
+                        >
+                          Use anyway
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
+                {p.status !== "checking" && p.status !== "ok" && p.acknowledged && (
+                  <p className="mt-1 text-xs text-slate-500">Used anyway</p>
+                )}
               </li>
             ))}
           </ul>
