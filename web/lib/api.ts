@@ -1,12 +1,14 @@
 // Talks to the CivicPulse API (api/ folder, started with: python -m uvicorn main:app --reload).
+import { getStoredToken } from "./auth";
 import type { ReportCreate, ReportResponse } from "./types";
 
 export const API_URL = (
   process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000"
 ).replace(/\/$/, "");
 
-// TEMPORARY identity. Real login is Member 3's task; until it exists the API
-// accepts these two headers (development mode only). Remove this when login arrives.
+// TEMPORARY identity for development. The API accepts these two headers only when
+// AUTH_MODE=dev. With real login (AUTH_MODE=supabase) it ignores them and reads the
+// login token instead, which is sent too whenever someone is logged in.
 const DEV_USER_ID =
   process.env.NEXT_PUBLIC_DEV_USER_ID ?? "11111111-2222-4333-8444-555555555555";
 const DEV_USER_ROLE = process.env.NEXT_PUBLIC_DEV_USER_ROLE ?? "citizen";
@@ -31,6 +33,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
       headers: {
         "X-User-Id": DEV_USER_ID,
         "X-User-Role": DEV_USER_ROLE,
+        ...(getStoredToken() ? { Authorization: `Bearer ${getStoredToken()}` } : {}),
         ...(init.headers ?? {}),
       },
     });

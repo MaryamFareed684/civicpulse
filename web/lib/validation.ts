@@ -23,6 +23,7 @@ export type Coords = { lat: number; lng: number };
 export type FieldErrors = {
   content?: string; // nothing was provided at all
   text?: string;
+  photos?: string; // a photo is still being checked, or has a problem nobody answered
   location?: string;
 };
 
@@ -81,6 +82,8 @@ export function validateReport(input: {
   photoCount: number;
   hasVoice: boolean;
   coords: Coords | null;
+  // photos still being checked, and photos with a problem that was not answered
+  photoStatus?: { checking: number; flagged: number };
 }): FieldErrors {
   const errors: FieldErrors = {};
   const text = input.text.trim();
@@ -90,6 +93,13 @@ export function validateReport(input: {
   }
   if (text.length > MAX_TEXT_LENGTH) {
     errors.text = `The description is too long (${text.length} characters). The maximum is ${MAX_TEXT_LENGTH}.`;
+  }
+  const status = input.photoStatus;
+  if (status && status.checking > 0) {
+    errors.photos = "Please wait a moment, your photos are still being checked.";
+  } else if (status && status.flagged > 0) {
+    errors.photos =
+      "Some photos may be hard to read. Please retake them, or choose \"Use anyway\" under each one.";
   }
   const locationError = validateLocation(input.coords);
   if (locationError) {
